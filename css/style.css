@@ -4,32 +4,24 @@
 
 /* ===== Logó ===== */
 .brand-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
-.logo-mark{width:46px;height:46px;flex:none;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
-.logo-mark svg{width:100%;height:100%;overflow:visible}
-.logo-hex{fill:rgba(197,244,103,.08);stroke:var(--lime);stroke-width:2;stroke-linejoin:round;stroke-dasharray:130;stroke-dashoffset:0;animation:logoDraw 1.3s ease-out both;transition:fill .3s}
-.logo-a{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
-.logo-bar{transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
-.logo-bar line{stroke:var(--lime);stroke-width:2.6;stroke-linecap:round}
-.logo-bar rect{fill:var(--lime)}
+.logo-mark{height:48px;flex:none;display:block;transition:transform .45s cubic-bezier(.34,1.56,.64,1),height .35s,filter .3s;animation:logoIn .9s cubic-bezier(.34,1.56,.64,1) both}
+.logo-mark img{height:100%;width:auto;display:block}
 .logo-text{display:flex;flex-direction:column;line-height:1}
 .logo-text strong{font:700 1.4rem/1 "Oswald",sans-serif;letter-spacing:2px;color:#fff}
 .logo-text em{font-style:normal;color:var(--lime);margin-left:7px}
 .logo-text small{font:700 .56rem "DM Sans",sans-serif;letter-spacing:3.4px;color:#9aa296;margin-top:6px;transition:color .3s}
-.brand-logo:hover .logo-mark{transform:rotate(-10deg) scale(1.07)}
-.brand-logo:hover .logo-hex{fill:rgba(197,244,103,.2);filter:drop-shadow(0 0 8px rgba(197,244,103,.55))}
-.brand-logo:hover .logo-bar{transform:translateY(-4px)}
+.brand-logo:hover .logo-mark{transform:translateY(-3px) scale(1.08) rotate(-4deg);filter:drop-shadow(0 0 10px rgba(197,244,103,.55))}
 .brand-logo:hover .logo-text small{color:var(--lime)}
-footer .brand-logo .logo-mark{width:38px;height:38px}
+footer .brand-logo .logo-mark{height:40px}
 footer .brand-logo .logo-text strong{font-size:1.15rem}
-@keyframes logoDraw{from{stroke-dashoffset:130;fill:rgba(197,244,103,0)}to{stroke-dashoffset:0}}
-@media (max-width:400px){.logo-mark{width:36px;height:36px}.brand-logo{gap:9px}.logo-text strong{font-size:1rem;letter-spacing:1.2px}.logo-text em{margin-left:5px}.logo-text small{letter-spacing:2.4px}}
-@media (prefers-reduced-motion:reduce){.logo-hex{animation:none}.logo-mark,.logo-bar{transition:none}}
+@keyframes logoIn{from{opacity:0;transform:scale(.6) rotate(-12deg)}to{opacity:1;transform:none}}
+@media (max-width:400px){.logo-mark{height:38px}.brand-logo{gap:9px}.logo-text strong{font-size:1rem;letter-spacing:1.2px}.logo-text em{margin-left:5px}.logo-text small{letter-spacing:2.4px}}
+@media (prefers-reduced-motion:reduce){.logo-mark{animation:none;transition:none}}
 
 /* ===== Fix menü ===== */
 .navbar{position:fixed;top:0;left:0;right:0;z-index:1030;transition:padding .35s ease,background-color .35s ease,box-shadow .35s ease}
 .navbar.scrolled{padding:9px 0;background:rgba(10,13,11,.97);box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.navbar.scrolled .logo-mark{width:38px;height:38px}
-.navbar .logo-mark{transition:transform .45s cubic-bezier(.34,1.56,.64,1),width .35s,height .35s}
+.navbar.scrolled .logo-mark{height:40px}
 .scroll-progress{position:absolute;left:0;bottom:0;height:3px;width:100%;background:linear-gradient(90deg,var(--lime),#e8ffb8);transform:scaleX(0);transform-origin:left;box-shadow:0 0 10px rgba(197,244,103,.7);pointer-events:none}
 .navbar-nav .nav-link{position:relative}
 .navbar-nav .nav-link::after{content:"";position:absolute;left:8px;right:8px;bottom:2px;height:2px;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
@@ -81,7 +73,7 @@ footer .brand-logo .logo-text strong{font-size:1.15rem}
 .g-item:hover figcaption,.g-item:focus-visible figcaption{transform:translateY(0)}
 .g-item.no-img{cursor:default}
 .g-item.no-img img{display:none}
-.g-item.no-img::after{background:url("../assets/images/favicon.svg") center/64px no-repeat;opacity:.18}
+.g-item.no-img::after{background:url("../assets/images/logo-mark.png") center/80px auto no-repeat;opacity:.18}
 @media (max-width:991.98px){.gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:200px}}
 @media (max-width:575.98px){.gallery-grid{grid-template-columns:1fr;grid-auto-rows:240px}.g-big,.g-wide{grid-column:span 1}.g-big{grid-row:span 1}.g-tall{grid-row:span 1}}
 

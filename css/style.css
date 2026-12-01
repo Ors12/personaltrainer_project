@@ -281,6 +281,7 @@ body{background:var(--paper);font-size:15px}
 .form-title{font-weight:700;font-size:2.1rem;line-height:1.1;text-transform:uppercase;color:#fff}
 .form-floating>.form-control,.form-floating>.form-select{border-radius:0;border:0;background-color:rgba(255,255,255,.88);color:#333}
 .form-floating>label{color:#777}
+.form-floating>.form-select~label::after,.form-floating>.form-control:focus~label::after,.form-floating>.form-control:not(:placeholder-shown)~label::after{background-color:transparent!important}
 .form-control:focus,.form-select:focus{background-color:#fff;box-shadow:0 0 0 .25rem rgba(139,195,163,.45)}
 .form-status{color:var(--mint);font-weight:600}
 .form-card .invalid-feedback{color:#ffb4a8}

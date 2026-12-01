@@ -160,7 +160,8 @@ body{background:var(--paper);font-size:15px}
 
 /* ----- Futószalag (a téma zöld mottósávja) ----- */
 .marquee{background:var(--mint-band);overflow:hidden;padding:20px 0;position:relative;z-index:3;box-shadow:0 1px 4px rgba(0,0,0,.4)}
-.marquee-track{display:flex;align-items:center;gap:2.4rem;width:max-content;animation:marquee 26s linear infinite}
+.marquee-track{display:flex;width:max-content;animation:marquee 40s linear infinite;will-change:transform}
+.marquee-group{display:flex;align-items:center;gap:2.4rem;padding-right:2.4rem;flex:none;min-width:100vw}
 .marquee span{font-weight:700;font-size:2rem;line-height:1;letter-spacing:2px;color:#fff;white-space:nowrap}
 .marquee img{height:32px;filter:brightness(0) invert(1);opacity:.85}
 @keyframes marquee{to{transform:translateX(-50%)}}

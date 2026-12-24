@@ -317,5 +317,5 @@ body{background:var(--paper);font-size:15px}
 h1,h2,h3,h4,h5,h6{color:inherit}
 .hero-title,.section-title{overflow-wrap:anywhere}
 
-.map-open{position:absolute;right:12px;bottom:12px;z-index:2;background:var(--mint);color:#111;font-size:.78rem;font-weight:700;padding:.5rem .9rem;border-radius:999px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.map-open{position:absolute;right:12px;bottom:12px;z-index:2;background:var(--mint);color:#111;font-size:.78rem;font-weight:700;padding:.5rem .9rem;border-radius:3px;text-decoration:none;box-shadow:0 1px 4px rgba(0,0,0,.5);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
 .map-open:hover{background:var(--mint-hover);color:#111;transform:translateY(-2px)}

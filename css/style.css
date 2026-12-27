@@ -120,7 +120,7 @@ body{background:var(--paper);font-size:15px}
    KEZDŐLAP (HERO) – teljes képes háttér sötét fátyollal
    ========================================================= */
 .hero{position:relative;min-height:100vh;color:#fff;overflow:hidden;display:flex;align-items:center;padding:140px 0 110px;
-  background:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.72)),url("https://images.unsplash.com/photo-1549060279-7e168fcee0c2?auto=format&fit=crop&w=1800&q=80") center/cover no-repeat fixed var(--ink)}
+  background:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.72)),url("../assets/images/photos/edzes-gep.jpg") center/cover no-repeat fixed var(--ink)}
 .hero-row{position:relative;z-index:2}
 .hero-glow{display:none}
 .hero-grid{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.55),transparent 65%)}
@@ -187,7 +187,7 @@ body{background:var(--paper);font-size:15px}
 /* =========================================================
    EDZÉSEK – sötét, fotós háttér, menta kör ikonok
    ========================================================= */
-.services{background:linear-gradient(rgba(17,17,17,.9),rgba(17,17,17,.9)),url("https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1800&q=70") center/cover no-repeat fixed var(--ink);overflow:hidden}
+.services{background:linear-gradient(rgba(17,17,17,.9),rgba(17,17,17,.9)),url("../assets/images/photos/edzes-guggolas.jpg") center 30%/cover no-repeat fixed var(--ink);overflow:hidden}
 .services .section-title{color:#cfcfcf}
 .services .text-muted-dark{color:#ddd;font-weight:600}
 .service-card{--bs-card-bg:transparent;--bs-card-border-color:transparent;--bs-card-border-radius:0;color:#fff;position:relative;text-align:center;transition:transform .45s var(--ease-out)}
@@ -211,7 +211,7 @@ body{background:var(--paper);font-size:15px}
    EREDMÉNYEK
    ========================================================= */
 .results{background:var(--soft)}
-.quote-card{margin:2.4rem 0 0;background:linear-gradient(rgba(0,0,0,.78),rgba(0,0,0,.78)),url("https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=900&q=60") center/cover;color:#fff;border-radius:0;padding:2.4rem 2rem 2rem;position:relative;box-shadow:0 1px 4px rgba(0,0,0,.5);text-align:center}
+.quote-card{margin:2.4rem 0 0;background:linear-gradient(rgba(0,0,0,.78),rgba(0,0,0,.78)),url("../assets/images/photos/edzes-futopad.jpg") center/cover;color:#fff;border-radius:0;padding:2.4rem 2rem 2rem;position:relative;box-shadow:0 1px 4px rgba(0,0,0,.5);text-align:center}
 .quote-mark{position:absolute;top:-28px;left:50%;margin-left:-28px;width:56px;height:56px;border-radius:50%;background:var(--mint);border:4px solid var(--mint-ring);color:#fff;display:grid;place-items:center;font:700 2.6rem/1 Georgia,serif;padding-top:16px}
 .quote-card blockquote{font-weight:500;font-size:1.3rem;line-height:1.5;margin-top:.8rem}
 .quote-card figcaption strong{display:block;color:var(--mint)}
@@ -325,3 +325,42 @@ h1,h2,h3,h4,h5,h6{color:inherit}
 .form-note{color:#777}
 .form-status.is-ok{color:#2f6b4a}
 .form-status.is-error{color:#b3261e}
+
+/* =========================================================
+   Saját fotók és új tartalmi szekciók
+   ========================================================= */
+.hero-arch img,.ac-main,.ac-small{object-position:center 28%}
+.about-role{font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--forest);margin:.6rem 0 0}
+.about-quote{border-left:4px solid var(--mint);padding:.4rem 0 .4rem 1.2rem;margin:1.6rem 0;font-style:italic;font-size:1.05rem;color:#333}
+
+.cred-list{list-style:none;padding:0;margin:0}
+.cred-list li{display:flex;gap:1rem;align-items:flex-start;padding:.85rem 0;border-bottom:1px solid #e2e2e2}
+.cred-list strong{display:block;color:#222;font-size:1rem}
+.cred-list small{color:#666}
+.cred-icon{flex:none;width:30px;height:30px;border-radius:50%;background:var(--mint);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.85rem;transition:transform .4s var(--ease-back)}
+.cred-list li:hover .cred-icon{transform:scale(1.15) rotate(-8deg)}
+.stat-tile strong{word-break:break-word}
+
+.audience{background:var(--paper)}
+.aud-chip{display:flex;align-items:center;gap:.9rem;height:100%;padding:1.1rem 1.2rem;background:var(--soft);border-left:4px solid var(--mint);font-weight:600;color:#333;box-shadow:0 1px 3px rgba(0,0,0,.12);transition:transform .35s var(--ease-back),background .3s,color .3s}
+.aud-chip:hover{transform:translateY(-4px);background:var(--mint);color:#fff}
+.aud-check{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--mint);color:var(--mint);display:grid;place-items:center;font-size:.8rem;font-weight:700;transition:border-color .3s,color .3s}
+.aud-chip:hover .aud-check{border-color:#fff;color:#fff}
+
+.process{background:linear-gradient(rgba(17,17,17,.88),rgba(17,17,17,.88)),url("../assets/images/photos/edzes-kabel.jpg") center 30%/cover no-repeat var(--ink);color:#fff}
+.process .section-title{color:#e5e5e5}
+.step-card{position:relative;height:100%;padding:2rem 1.5rem 1.6rem;background:rgba(255,255,255,.05);border-top:3px solid var(--mint);transition:transform .45s var(--ease-out),background .3s}
+.step-card:hover{transform:translateY(-8px);background:rgba(139,195,163,.12)}
+.step-num{display:block;font-family:var(--heading);font-stretch:75%;font-weight:700;font-size:3.2rem;line-height:1;color:var(--mint);margin-bottom:.8rem}
+.step-card h3{font-size:1.15rem;font-weight:700;text-transform:uppercase;color:#fff;margin-bottom:.6rem}
+.step-card p{color:#ccc;margin:0;line-height:1.7}
+@media (min-width:992px){.process-row .col-lg-3:not(:last-child) .step-card::after{content:"→";position:absolute;right:-1.35rem;top:2.4rem;color:var(--mint);font-size:1.4rem;z-index:2}}
+
+.g-portrait{aspect-ratio:2/3}
+.g-portrait img{object-position:center 30%}
+#galleryModal .carousel-item img{max-height:86vh;width:auto;max-width:100%;object-fit:contain}
+
+.partners{background:var(--soft)}
+.partner-card{display:flex;align-items:center;justify-content:center;text-align:center;height:100%;min-height:96px;padding:1.2rem;background:#fff;border-bottom:3px solid transparent;font-weight:700;color:#333;box-shadow:0 1px 3px rgba(0,0,0,.12);transition:border-color .3s,transform .35s var(--ease-back),color .3s}
+.partner-card:hover{border-color:var(--mint);transform:translateY(-4px);color:var(--forest)}
+.ac-main,.ac-small{height:auto}

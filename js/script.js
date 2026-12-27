@@ -18,7 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const sections = [...document.querySelectorAll("header[id], section[id]")];
   const links = [...document.querySelectorAll("#mainNav .nav-link[href^='#'], #mainNav .dropdown-item")];
   const parentLink = document.querySelector("[data-parent-link]");
-  const aboutGroup = ["about", "services", "results", "gallery"];
+  const aboutGroup = ["about", "results", "services", "audience", "process", "gallery", "partners"];
 
   let ticking = false;
   const onScroll = () => {
@@ -114,6 +114,15 @@ document.addEventListener("DOMContentLoaded", () => {
     const carousel = bootstrap.Carousel.getOrCreateInstance(carouselEl);
     if (e.key === "ArrowLeft") carousel.prev();
     if (e.key === "ArrowRight") carousel.next();
+  });
+
+
+  /* ===== Szolgáltatás kártya: a választott szolgáltatás előre kitöltése az űrlapon ===== */
+  document.querySelectorAll("[data-goal]").forEach(link => {
+    link.addEventListener("click", () => {
+      const sel = document.getElementById("goal");
+      if (sel) sel.value = link.dataset.goal;
+    });
   });
 
   /* ===== Kapcsolati űrlap (Bootstrap validáció + email előkészítés) ===== */

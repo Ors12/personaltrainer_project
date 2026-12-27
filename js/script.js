@@ -160,8 +160,8 @@ document.addEventListener("DOMContentLoaded", () => {
         form.reset();
         form.classList.remove("was-validated");
         setStatus("Köszönöm az üzeneted! Hamarosan jelentkezem.", "is-ok");
-      } else if (result.error === "not_configured" && fallbackEmail) {
-        // Amíg a küldés nincs beállítva a Vercelen: levelezőprogram megnyitása
+      } else if (["not_configured", "send_failed"].includes(result.error) && fallbackEmail) {
+        // Ha a szerveres küldés nincs beállítva vagy nem sikerül: levelezőprogram megnyitása
         setStatus("Megnyitjuk az email alkalmazásodat az előkészített üzenettel.", null);
         openMailApp(data);
       } else {

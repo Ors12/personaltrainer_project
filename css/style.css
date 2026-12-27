@@ -364,3 +364,4 @@ h1,h2,h3,h4,h5,h6{color:inherit}
 .partner-card{display:flex;align-items:center;justify-content:center;text-align:center;height:100%;min-height:96px;padding:1.2rem;background:#fff;border-bottom:3px solid transparent;font-weight:700;color:#333;box-shadow:0 1px 3px rgba(0,0,0,.12);transition:border-color .3s,transform .35s var(--ease-back),color .3s}
 .partner-card:hover{border-color:var(--mint);transform:translateY(-4px);color:var(--forest)}
 .ac-main,.ac-small{height:auto}
+.hero-arch img.profile-photo,.ac-main.profile-photo{object-position:42% 30%}

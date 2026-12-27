@@ -118,17 +118,60 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* ===== Kapcsolati űrlap (Bootstrap validáció + email előkészítés) ===== */
   const form = document.getElementById("contactForm");
-  form.addEventListener("submit", event => {
+  const statusEl = document.getElementById("formStatus");
+  const submitBtn = document.getElementById("formSubmit");
+  const submitLabel = submitBtn.innerHTML;
+  const mailLink = document.querySelector('a[href^="mailto:"]');
+  const fallbackEmail = mailLink ? mailLink.getAttribute("href").replace("mailto:", "") : "";
+
+  const setStatus = (msg, type) => {
+    statusEl.textContent = msg;
+    statusEl.classList.remove("is-ok", "is-error");
+    if (type) statusEl.classList.add(type);
+  };
+
+  const openMailApp = data => {
+    const subject = encodeURIComponent("Személyi edzés érdeklődés – " + data.name);
+    const body = encodeURIComponent(
+      `Név: ${data.name}\nEmail: ${data.email}\nCél: ${data.goal}\n\nÜzenet:\n${data.message || "Nincs megadva."}`
+    );
+    window.location.href = `mailto:${fallbackEmail}?subject=${subject}&body=${body}`;
+  };
+
+  form.addEventListener("submit", async event => {
     event.preventDefault();
     form.classList.add("was-validated");
     if (!form.checkValidity()) return;
 
-    const data = new FormData(form);
-    const subject = encodeURIComponent("Személyi edzés érdeklődés – " + data.get("name"));
-    const body = encodeURIComponent(
-      `Név: ${data.get("name")}\nEmail: ${data.get("email")}\nCél: ${data.get("goal")}\n\nÜzenet:\n${data.get("message") || "Nincs megadva."}`
-    );
-    document.getElementById("formStatus").textContent = "Megnyitjuk az email alkalmazásodat az előkészített üzenettel.";
-    window.location.href = `mailto:hello@boldizsartraining.hu?subject=${subject}&body=${body}`;
+    const data = Object.fromEntries(new FormData(form).entries());
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = "Küldés...";
+    setStatus("", null);
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+      const result = await res.json().catch(() => ({}));
+
+      if (res.ok && result.ok) {
+        form.reset();
+        form.classList.remove("was-validated");
+        setStatus("Köszönöm az üzeneted! Hamarosan jelentkezem.", "is-ok");
+      } else if (result.error === "not_configured" && fallbackEmail) {
+        // Amíg a küldés nincs beállítva a Vercelen: levelezőprogram megnyitása
+        setStatus("Megnyitjuk az email alkalmazásodat az előkészített üzenettel.", null);
+        openMailApp(data);
+      } else {
+        setStatus(`Most nem sikerült elküldeni. Kérlek, próbáld újra, vagy írj ide: ${fallbackEmail}`, "is-error");
+      }
+    } catch (err) {
+      setStatus(`Most nem sikerült elküldeni. Kérlek, próbáld újra, vagy írj ide: ${fallbackEmail}`, "is-error");
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = submitLabel;
+    }
   });
 });

@@ -275,13 +275,15 @@
             <form class="card form-card h-100" id="contactForm" data-reveal="right" novalidate>
               <div class="card-body">
                 <h3 class="form-title">Kérj ingyenes konzultációt</h3>
-                <p class="text-body-secondary small mb-4">Töltsd ki, és a gomb előkészíti az üzenetet az email alkalmazásodban.</p>
+                <p class="text-body-secondary small mb-4">Töltsd ki az űrlapot, és hamarosan jelentkezem.</p>
                 <div class="row g-3">
                   <div class="col-md-6"><div class="form-floating"><input id="name" name="name" class="form-control" placeholder="Név" required><label for="name">Név</label><div class="invalid-feedback">Kérlek, add meg a neved.</div></div></div>
                   <div class="col-md-6"><div class="form-floating"><input id="email" name="email" type="email" class="form-control" placeholder="email@pelda.hu" required><label for="email">Email cím</label><div class="invalid-feedback">Kérlek, adj meg egy érvényes email címet.</div></div></div>
                   <div class="col-12"><div class="form-floating"><select id="goal" name="goal" class="form-select" required><option value="" selected disabled>Válassz célt...</option><option>Izomépítés és erőnlét</option><option>Fogyás és testformálás</option><option>Funkcionális edzés</option><option>Általános egészség és fittség</option></select><label for="goal">Miben szeretnél fejlődni?</label><div class="invalid-feedback">Válassz egy célt.</div></div></div>
                   <div class="col-12"><div class="form-floating"><textarea id="message" name="message" class="form-control" placeholder="Üzenet" style="height:140px"></textarea><label for="message">Mesélj pár mondatban a céljaidról...</label></div></div>
-                  <div class="col-12"><button class="btn btn-lime btn-lg w-100" type="submit">Üzenet előkészítése <span aria-hidden="true">↗</span></button></div>
+                  <div class="hp-field" aria-hidden="true"><label for="website">Weboldal</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+                  <div class="col-12"><button class="btn btn-lime btn-lg w-100" type="submit" id="formSubmit">Üzenet küldése <span aria-hidden="true">↗</span></button></div>
+                  <div class="col-12"><p class="form-note small mb-0">Az üzenet elküldésével hozzájárulsz, hogy a megadott adataidat a kapcsolatfelvétel céljából felhasználjam.</p></div>
                 </div>
                 <p class="form-status small mt-3 mb-0" id="formStatus" role="status"></p>
               </div>

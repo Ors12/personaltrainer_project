@@ -367,8 +367,7 @@
                 <span class="info-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" class="fill"/></svg></span>
                 <span><small>KÖVESS</small>Instagram ↗<em>@boldizsarszilasi</em></span>
               </a>
-              <div class="map-card" data-reveal="up">
-                <iframe title="Cédrus Fitness, Szeged – térkép" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2759.5!2d20.1305864!3d46.2572445!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x474487b16eeb077d%3A0xa9dc610decba1952!2zQ8OpZHJ1cyBGaXRuZXNz!5e0!3m2!1shu!2shu!4v1766580000000!5m2!1shu!2shu" loading="lazy" allowfullscreen></iframe>
+              <div class="map-card" data-reveal="up" data-consent-map data-title="Cédrus Fitness, Szeged – térkép" data-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2759.5!2d20.1305864!3d46.2572445!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x474487b16eeb077d%3A0xa9dc610decba1952!2zQ8OpZHJ1cyBGaXRuZXNz!5e0!3m2!1shu!2shu!4v1766580000000!5m2!1shu!2shu">
                 <a class="map-open" href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x474487b16eeb077d:0xa9dc610decba1952?sa=X&amp;ved=1t:8290&amp;ictx=111" target="_blank" rel="noopener">Megnyitás a Google Térképen ↗</a>
               </div>
             </div>
@@ -384,8 +383,15 @@
                   <div class="col-12"><div class="form-floating"><select id="goal" name="goal" class="form-select" required><option value="" selected disabled>Válassz szolgáltatást...</option><option>Személyi edzés</option><option>Páros személyi edzés</option><option>Funkcionális edzés</option><option>Állapotfelmérés</option><option>Személyre szabott edzésterv</option><option>Életmódtámogatás</option><option>Még nem tudom, segíts választani</option></select><label for="goal">Melyik szolgáltatás érdekel?</label><div class="invalid-feedback">Válassz egy szolgáltatást.</div></div></div>
                   <div class="col-12"><div class="form-floating"><textarea id="message" name="message" class="form-control" placeholder="Üzenet" style="height:140px"></textarea><label for="message">Mesélj pár mondatban a céljaidról...</label></div></div>
                   <div class="hp-field" aria-hidden="true"><label for="website">Weboldal</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+                  <div class="col-12">
+                    <div class="form-check consent-check">
+                      <input class="form-check-input" type="checkbox" id="privacy" name="privacy" required>
+                      <label class="form-check-label small" for="privacy">Elolvastam és elfogadom az <a href="adatvedelem.html" target="_blank" rel="noopener">adatkezelési tájékoztatót</a>, és hozzájárulok, hogy a megadott adataimat a kapcsolatfelvétel céljából kezeld.</label>
+                      <div class="invalid-feedback">Az üzenet elküldéséhez el kell fogadnod az adatkezelési tájékoztatót.</div>
+                    </div>
+                    <p class="form-note small mb-0 mt-2">Kérlek, ide ne írj egészségügyi adatot (pl. betegség, sérülés). Ezeket a személyes konzultáción beszéljük meg.</p>
+                  </div>
                   <div class="col-12"><button class="btn btn-lime btn-lg w-100" type="submit" id="formSubmit">Üzenet küldése <span aria-hidden="true">↗</span></button></div>
-                  <div class="col-12"><p class="form-note small mb-0">Az üzenet elküldésével hozzájárulsz, hogy a megadott adataidat a kapcsolatfelvétel céljából felhasználjam.</p></div>
                 </div>
                 <p class="form-status small mt-3 mb-0" id="formStatus" role="status"></p>
               </div>
@@ -426,12 +432,17 @@
       </div>
       <div class="footer-bottom d-flex flex-wrap justify-content-between gap-2">
         <small>© <span id="year"></span> Szilasi Boldizsár • Személyi edző. Minden jog fenntartva.</small>
-        <a href="#home" class="back-top">VISSZA A TETEJÉRE ↑</a>
+        <nav class="legal-links" aria-label="Jogi információk">
+          <a href="adatvedelem.html">Adatkezelési tájékoztató</a>
+          <a href="#" data-cookie-settings>Sütibeállítások</a>
+          <a href="#home" class="back-top">VISSZA A TETEJÉRE ↑</a>
+        </nav>
       </div>
     </div>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/script.js"></script>
+  <script src="js/consent.js"></script>
 </body>
 </html>

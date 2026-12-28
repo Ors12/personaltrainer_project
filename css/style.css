@@ -365,3 +365,70 @@ h1,h2,h3,h4,h5,h6{color:inherit}
 .partner-card:hover{border-color:var(--mint);transform:translateY(-4px);color:var(--forest)}
 .ac-main,.ac-small{height:auto}
 .hero-arch img.profile-photo,.ac-main.profile-photo{object-position:42% 30%}
+
+/* =========================================================
+   Sütiablak
+   ========================================================= */
+.cookie-banner{position:fixed;left:20px;bottom:20px;z-index:3000;width:min(400px,calc(100vw - 40px));background:#151515;color:#ddd;border-top:4px solid var(--mint);box-shadow:0 18px 50px rgba(0,0,0,.45);padding:1.3rem 1.3rem 1.1rem;opacity:0;transform:translateY(30px) scale(.97);transition:opacity .4s ease,transform .45s var(--ease-back)}
+.cookie-banner.show{opacity:1;transform:none}
+.cb-head{display:flex;align-items:center;gap:.6rem;margin-bottom:.5rem}
+.cb-head strong{color:#fff;font-size:1rem;letter-spacing:.3px}
+.cb-icon{font-size:1.4rem;display:inline-block;animation:cbWobble 2.4s ease-in-out infinite}
+@keyframes cbWobble{0%,100%{transform:rotate(0)}10%{transform:rotate(-14deg)}20%{transform:rotate(10deg)}30%{transform:rotate(0)}}
+.cb-text{font-size:.85rem;line-height:1.6;color:#bbb;margin:0 0 .9rem}
+.cb-text a,.map-consent a{color:var(--mint);text-decoration:underline}
+.cb-prefs{border-top:1px solid #2a2a2a;margin:0 0 .9rem}
+.cb-row{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.75rem 0;border-bottom:1px solid #2a2a2a;cursor:pointer}
+.cb-row strong{display:block;color:#fff;font-size:.88rem}
+.cb-row small{color:#999;font-size:.76rem}
+.cb-row input{width:42px;height:22px;flex:none;appearance:none;-webkit-appearance:none;background:#3a3a3a;border-radius:11px;position:relative;cursor:pointer;transition:background .25s}
+.cb-row input::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .25s var(--ease-back)}
+.cb-row input:checked{background:var(--mint)}
+.cb-row input:checked::after{transform:translateX(20px)}
+.cb-row input:disabled{opacity:.6;cursor:not-allowed}
+.cb-row input:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.cb-actions{display:flex;flex-wrap:wrap;gap:.5rem}
+.cb-actions .btn{padding:.5rem .95rem;font-size:.82rem}
+.btn-cb-outline{background:transparent;border:1px solid #555;color:#ddd}
+.btn-cb-outline:hover{border-color:#fff;color:#fff}
+.btn-cb-link{background:none;border:0;color:#aaa;text-decoration:underline;padding-left:.4rem;padding-right:.4rem}
+.btn-cb-link:hover{color:#fff}
+@media (max-width:575.98px){.cookie-banner{left:10px;right:10px;bottom:10px;width:auto}}
+
+/* Térkép hozzájárulás nélkül */
+.map-consent{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9rem;text-align:center;padding:1.4rem;background:#1d1d1d;color:#ccc;padding-bottom:3.6rem}
+.map-consent p{font-size:.85rem;line-height:1.55;margin:0;max-width:340px}
+.map-card iframe{position:relative}
+
+/* Lábléc jogi linkek */
+.legal-links{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;align-items:center}
+.legal-links a{font-size:.8rem}
+.consent-check .form-check-input{margin-top:.25rem}
+.consent-check .form-check-input:checked{background-color:var(--mint);border-color:var(--mint)}
+.consent-check a{color:var(--mint);text-decoration:underline}
+
+/* =========================================================
+   Adatkezelési tájékoztató oldal
+   ========================================================= */
+.legal-page{background:var(--paper)}
+.legal{padding:150px 0 90px;color:#333}
+.legal .container{max-width:920px}
+.legal-head{margin-bottom:2.5rem}
+.legal .section-title{font-size:clamp(2rem,4vw,3rem);line-height:1.1}
+.legal-meta{color:#777;margin:.6rem 0 1.6rem}
+.legal-toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.4rem 1.2rem;padding:1.2rem 1.4rem;background:var(--soft);border-left:4px solid var(--mint)}
+.legal-toc a{color:#333;text-decoration:none;font-size:.92rem;font-weight:600}
+.legal-toc a:hover{color:var(--forest)}
+.legal section{padding:2rem 0;border-top:1px solid #e4e4e4;scroll-margin-top:100px}
+.legal h2{font-size:1.45rem;font-weight:800;text-transform:uppercase;color:#222;margin-bottom:1rem}
+.legal h3{font-size:1.05rem;font-weight:700;color:var(--forest);margin:1.4rem 0 .6rem}
+.legal p,.legal li{line-height:1.75}
+.legal a{color:var(--forest)}
+.legal-box{list-style:none;padding:1rem 1.3rem;background:#fff;border-left:4px solid var(--mint);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.legal-box li{padding:.15rem 0}
+.legal-table{background:#fff;font-size:.92rem;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.legal-table th{width:26%;background:var(--soft);font-weight:700;color:#222}
+.legal-table thead th{width:auto;background:var(--mint);color:#fff}
+.legal-note{padding:.9rem 1.1rem;background:#fff;border-left:4px solid var(--forest)}
+.legal-page .site-footer{padding:26px 0}
+.legal-page .footer-bottom{border-top:0;padding-top:0}
